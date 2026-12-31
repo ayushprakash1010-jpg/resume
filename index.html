@@ -11,7 +11,7 @@
   @font-face { font-family: "Source Sans 3"; font-weight: 600; src: url("fonts/SourceSans3-Semibold.ttf.woff2") format("woff2"); font-display: swap; }
   @font-face { font-family: "Source Sans 3"; font-weight: 700; src: url("fonts/SourceSans3-Bold.ttf.woff2") format("woff2"); font-display: swap; }
 
-  @page { size: A4; margin: 10.5mm 12.7mm; }
+  @page { size: A4; margin: 10mm 12.7mm; }
 
   :root {
     --ink: #1b1f23;
@@ -25,7 +25,7 @@
   body {
     font-family: "Source Sans 3", "Source Sans Pro", Calibri, Arial, sans-serif;
     font-size: 10pt;
-    line-height: 1.23;
+    line-height: 1.2;
     color: var(--ink);
     /* Ligature glyphs can come out of a PDF as odd characters, so keep plain letters. */
     font-variant-ligatures: none;
@@ -37,14 +37,13 @@
 
   /* Header */
   header { text-align: center; }
-  h1 { font-size: 23pt; font-weight: 700; line-height: 1.08; color: var(--accent); }
+  h1 { font-size: 22pt; font-weight: 700; line-height: 1.08; color: var(--accent); }
   .contact { margin-top: 2pt; color: var(--muted); }
   .contact .sep { padding: 0 3.5pt; color: var(--rule); }
-  .summary { margin-top: 6pt; }
 
   /* Sections */
   h2 {
-    margin-top: 5.8pt;
+    margin-top: 5.4pt;
     /* Any less and some parsers join the heading to the line below it. */
     margin-bottom: 3.6pt;
     padding-bottom: 1.2pt;
@@ -57,7 +56,7 @@
   }
 
   .entry { break-inside: avoid; }
-  .entry + .entry { margin-top: 5pt; }
+  .entry + .entry { margin-top: 4.8pt; }
 
   .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
   .row > :last-child { flex: none; text-align: right; }
@@ -68,11 +67,12 @@
   .when { font-weight: 600; }
   .links .sep { padding: 0 3pt; color: var(--rule); }
 
-  /* The bullets are real text: list markers are drawn as shapes in the PDF, so parsers cannot see them. */
+  /* The bullets are real text, because list markers become shapes that parsers cannot see. Do not position
+     them (relative/absolute): the PDF then stores every bullet after the rest of the page. */
   ul { margin-top: 1pt; padding-left: 10.5pt; list-style: none; }
-  li { position: relative; padding-left: 1pt; }
+  li { padding-left: 1pt; text-indent: -9.5pt; }
   li + li { margin-top: 0.8pt; }
-  li::before { content: "•"; position: absolute; left: -9pt; color: var(--accent); }
+  li::before { content: "•"; display: inline-block; width: 9.5pt; text-indent: 0; color: var(--accent); }
 
   .also { margin-top: 5pt; }
   .skills p + p { margin-top: 0.8pt; }
@@ -104,7 +104,10 @@
   <p class="contact"><a target="_blank" rel="noopener" href="https://github.com/ayushprakash1010-jpg">github.com/ayushprakash1010-jpg</a><span class="sep"> | </span><a target="_blank" rel="noopener" href="https://www.linkedin.com/in/ayush-prakash-822752245/">linkedin.com/in/ayush-prakash-822752245</a><span class="sep"> | </span><a target="_blank" rel="noopener" href="https://leetcode.com/u/ayush_prksh/">leetcode.com/u/ayush_prksh</a></p>
 </header>
 
-<p class="summary">Full-stack software engineer and 2026 computer science graduate, working mainly in TypeScript and Python. Built a referral hiring marketplace, a live polling app, a construction drawing reader, and AI tools for news and public tenders.</p>
+<section>
+  <h2>Summary</h2>
+  <p>Full-stack software engineer and 2026 computer science graduate, working mainly in TypeScript and Python. Built a referral hiring marketplace, a live polling app, a construction drawing reader, and AI tools for news and public tenders.</p>
+</section>
 
 <section>
   <h2>Experience</h2>
@@ -207,7 +210,7 @@
 
 <section>
   <h2>Achievements</h2>
-  <p>Solved 297 LeetCode problems in Java and C++ (152 medium, 60 hard). Made 2,260 GitHub contributions in 2026.</p>
+  <p>Solved 300+ LeetCode problems in Java and C++. Made 2,260 GitHub contributions in 2026.</p>
 </section>
 
 <section>
