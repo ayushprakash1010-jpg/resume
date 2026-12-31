@@ -67,10 +67,11 @@
   .when { font-weight: 600; }
   .links .sep { padding: 0 3pt; color: var(--rule); }
 
-  ul { margin-top: 1pt; padding-left: 10.5pt; list-style: disc; }
-  li { padding-left: 1pt; }
+  /* The bullets are real text: list markers are drawn as shapes in the PDF, so parsers cannot see them. */
+  ul { margin-top: 1pt; padding-left: 10.5pt; list-style: none; }
+  li { position: relative; padding-left: 1pt; }
   li + li { margin-top: 0.8pt; }
-  li::marker { color: var(--accent); font-size: 8pt; }
+  li::before { content: "•"; position: absolute; left: -9pt; color: var(--accent); }
 
   .also { margin-top: 5pt; }
   .skills p + p { margin-top: 0.8pt; }
@@ -102,7 +103,7 @@
   <p class="contact"><a target="_blank" rel="noopener" href="https://github.com/ayushprakash1010-jpg">github.com/ayushprakash1010-jpg</a><span class="sep"> | </span><a target="_blank" rel="noopener" href="https://www.linkedin.com/in/ayush-prakash-822752245/">linkedin.com/in/ayush-prakash-822752245</a><span class="sep"> | </span><a target="_blank" rel="noopener" href="https://leetcode.com/u/ayush_prksh/">leetcode.com/u/ayush_prksh</a></p>
 </header>
 
-<p class="summary">Full-stack software engineer and 2026 computer science graduate, working mainly in TypeScript and Python, from database schema to user interface. Builds AI features so that the model suggests, code does the arithmetic and a person approves.</p>
+<p class="summary">Full-stack software engineer and 2026 computer science graduate, working mainly in TypeScript and Python. Built a referral hiring marketplace, a live polling app, a construction drawing reader, and AI tools for news and public tenders.</p>
 
 <section>
   <h2>Experience</h2>
@@ -112,7 +113,7 @@
       <p class="when">Jun 2026 – Dec 2026</p>
     </div>
     <ul>
-      <li>Built and shipped five live web products and three client websites in seven months.</li>
+      <li>Shipped five live web products and three client websites in seven months. All projects below were built at GrowYT.</li>
       <li>Kept hosting at $0 on free tiers (Vercel, Render, Neon, Upstash): a Redis rate limiter keeps Gemini calls within quota, and scheduled jobs missed during downtime catch up on restart.</li>
       <li>Backed the code with 5,000+ automated tests, run in GitHub Actions together with type checks and builds.</li>
     </ul>
@@ -120,7 +121,7 @@
 </section>
 
 <section>
-  <h2>Projects at GrowYT</h2>
+  <h2>Projects</h2>
 
   <div class="entry">
     <div class="row">
@@ -131,7 +132,7 @@
     <ul>
       <li>Built the marketplace and its three portals; a talent scout’s reward unlocks only after the hire has stayed 90 days.</li>
       <li>Enforced candidate consent in the API: until the candidate accepts, a company can neither advance a referral nor see who the person is. Optimistic locking stops two users from overwriting each other’s updates.</li>
-      <li>Built a job feed from eight sources, including Greenhouse, Lever and Ashby, on scheduled queues, with a circuit breaker that pauses a failing source. AI match scores fall back to fixed rules if the model is down.</li>
+      <li>Combined eight job sources, including Greenhouse, Lever and Ashby, into one feed on scheduled queues, with a circuit breaker that pauses a failing source. AI match scores fall back to fixed rules if the model is down.</li>
     </ul>
   </div>
 
@@ -143,7 +144,7 @@
     <p class="stack">TypeScript, Next.js, NestJS, Socket.IO, Redis, MongoDB, Auth0</p>
     <ul>
       <li>Built live voting over Socket.IO that batches a burst of votes into one update after a 250&nbsp;ms pause.</li>
-      <li>Connected it to Zoom, Microsoft Teams, Google Meet, PowerPoint and Google Slides, so hosts can run a poll without leaving the meeting or deck. Built the admin portal, plan limits and AI question generator.</li>
+      <li>Connected it to Zoom, Microsoft Teams, Google Meet, PowerPoint and Google Slides, so hosts can run a poll without leaving the meeting or deck. Developed the admin portal, plan limits and AI question generator.</li>
     </ul>
   </div>
 
@@ -166,7 +167,7 @@
     </div>
     <p class="stack">TypeScript, NestJS, Next.js, BullMQ, Redis, PostgreSQL, Qdrant, Gemini</p>
     <ul>
-      <li>Built a queue-based pipeline that crawls news sources, drops repeats by hash and headline similarity, has Gemini score each story from 1 to 10, and drafts a post for those at 8 or above.</li>
+      <li>Created a queue-based pipeline that crawls news sources, drops repeats by hash and headline similarity, has Gemini score each story from 1 to 10, and drafts a post for those at 8 or above.</li>
       <li>Reused the engine in two live products, <a target="_blank" rel="noopener" href="https://india-biz-intel.vercel.app">India BizIntel</a> and <a target="_blank" rel="noopener" href="https://ignova-bot.vercel.app">Ignova Bot</a>; the latter checks every number against its source.</li>
     </ul>
   </div>
@@ -189,7 +190,7 @@
   <h2>Skills</h2>
   <p><b>Languages:</b> TypeScript, JavaScript, Python, Java, C++, SQL</p>
   <p><b>Frontend:</b> React, Next.js, Tailwind CSS, HTML, CSS</p>
-  <p><b>Backend:</b> Node.js, NestJS, Express, FastAPI, REST APIs, WebSockets (Socket.IO), BullMQ</p>
+  <p><b>Backend:</b> Node.js, NestJS, Express, FastAPI, REST APIs, WebSockets (Socket.IO), BullMQ, Auth0</p>
   <p><b>Data and AI:</b> PostgreSQL, MongoDB, MySQL, Redis, Prisma, S3 storage, LLM APIs (Gemini, Groq), vector search (Qdrant)</p>
   <p><b>Tools:</b> Git, Docker, GitHub Actions (CI/CD), Jest, pytest, Playwright, Vercel, Render</p>
   <p><b>Fundamentals:</b> data structures and algorithms, object-oriented programming, DBMS, operating systems, computer networks</p>
